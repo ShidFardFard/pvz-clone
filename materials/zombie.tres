@@ -1,0 +1,7 @@
+[gd_resource type="StandardMaterial3D" load_steps=2 format=3 uid="uid://cqnkv1c2j43qt"]
+
+[ext_resource type="Texture2D" uid="uid://c4fnuu8y8b7oa" path="res://textures/zombie.png" id="1_0rd36"]
+
+[resource]
+albedo_texture = ExtResource("1_0rd36")
+metallic_specular = 0.0

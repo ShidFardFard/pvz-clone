@@ -1,0 +1,7 @@
+[gd_resource type="StandardMaterial3D" load_steps=2 format=3 uid="uid://cx0toxq0y2fyb"]
+
+[ext_resource type="Texture2D" uid="uid://l6el1wkin2ol" path="res://textures/sunflower.png" id="1_ncn05"]
+
+[resource]
+albedo_texture = ExtResource("1_ncn05")
+metallic_specular = 0.0

@@ -1,0 +1,371 @@
+[gd_scene load_steps=47 format=3 uid="uid://dvybp7dbw10br"]
+
+[ext_resource type="Script" uid="uid://kb47ct6i5p05" path="res://scripts/background.gd" id="1_6e0kv"]
+[ext_resource type="Shader" uid="uid://cuqnxlgm7cr13" path="res://shaders/checkeredGrass.gdshader" id="1_dd061"]
+[ext_resource type="ArrayMesh" uid="uid://gaufo2a08m4s" path="res://objects/tile.obj" id="3_8na05"]
+[ext_resource type="ArrayMesh" uid="uid://dsxteuegjgmpq" path="res://objects/grassTuft.obj" id="5_bahp1"]
+[ext_resource type="ArrayMesh" uid="uid://cwcyxwfebwl4l" path="res://objects/flower.obj" id="6_017pd"]
+[ext_resource type="Shader" uid="uid://bkqcarsgfwte8" path="res://shaders/concrete.gdshader" id="7_c1okt"]
+[ext_resource type="ArrayMesh" uid="uid://cdmueo0nvovmw" path="res://objects/house.obj" id="8_iepeq"]
+[ext_resource type="Texture2D" uid="uid://hu31bxsjkb5w" path="res://textures/house.png" id="9_sjf4f"]
+[ext_resource type="ArrayMesh" uid="uid://bn6bt36hpr1jd" path="res://objects/fence.obj" id="10_iny1w"]
+[ext_resource type="Texture2D" uid="uid://iq5cqvn3kq07" path="res://textures/fence.png" id="11_x3hmp"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_iny1w"]
+sky_top_color = Color(0.284555, 0.466328, 0.625281, 1)
+ground_bottom_color = Color(0.358109, 0.532018, 0.593919, 1)
+
+[sub_resource type="Sky" id="Sky_yqjtg"]
+sky_material = SubResource("ProceduralSkyMaterial_iny1w")
+
+[sub_resource type="Environment" id="Environment_x3hmp"]
+background_mode = 2
+sky = SubResource("Sky_yqjtg")
+ambient_light_source = 2
+ambient_light_color = Color(0.593134, 0.593134, 0.593134, 1)
+ssao_radius = 1.36
+ssao_intensity = 16.0
+volumetric_fog_enabled = true
+volumetric_fog_density = 0.0
+
+[sub_resource type="Gradient" id="Gradient_6e0kv"]
+offsets = PackedFloat32Array(0.318966, 1)
+colors = PackedColorArray(0, 0, 0, 1, 0.243232, 0.39092, 0, 1)
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_6e0kv"]
+seed = 1
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_nxpil"]
+seamless = true
+color_ramp = SubResource("Gradient_6e0kv")
+noise = SubResource("FastNoiseLite_6e0kv")
+
+[sub_resource type="Gradient" id="Gradient_nxpil"]
+offsets = PackedFloat32Array(0.293103, 1)
+colors = PackedColorArray(0, 0, 0, 1, 0.120233, 0.237654, 0.122108, 1)
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_8na05"]
+seed = 8
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_bahp1"]
+generate_mipmaps = false
+seamless = true
+normalize = false
+color_ramp = SubResource("Gradient_nxpil")
+noise = SubResource("FastNoiseLite_8na05")
+
+[sub_resource type="Gradient" id="Gradient_8na05"]
+offsets = PackedFloat32Array(0.336207, 0.706897)
+colors = PackedColorArray(0.151276, 0.151276, 0.151276, 1, 0.577008, 0.577008, 0.577008, 1)
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_dd061"]
+noise_type = 0
+frequency = 0.1
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_6e0kv"]
+in_3d_space = true
+color_ramp = SubResource("Gradient_8na05")
+noise = SubResource("FastNoiseLite_dd061")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_6e0kv"]
+render_priority = 0
+shader = ExtResource("1_dd061")
+shader_parameter/checkerX = 5.0
+shader_parameter/checkerY = 9.0
+shader_parameter/color1 = Color(0.215686, 0.403922, 0.152941, 1)
+shader_parameter/color2 = Color(0.159739, 0.323636, 0.124618, 1)
+shader_parameter/grassDisplacementNoise = SubResource("NoiseTexture2D_6e0kv")
+shader_parameter/grassAddition1Noise = SubResource("NoiseTexture2D_nxpil")
+shader_parameter/grassAddition1movement = Vector2(0.01, 0.01)
+shader_parameter/grassAddition2Noise = SubResource("NoiseTexture2D_bahp1")
+shader_parameter/grassAddition2movement = Vector2(0.007, 0.01)
+shader_parameter/highlightedSquare = Vector2(-1, -1)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_dd061"]
+size = Vector2(10, 18)
+subdivide_width = 200
+subdivide_depth = 360
+
+[sub_resource type="Gradient" id="Gradient_017pd"]
+offsets = PackedFloat32Array(0.318966, 1)
+colors = PackedColorArray(0, 0, 0, 1, 0, 0.25603, 0.00530216, 1)
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_c1okt"]
+seamless = true
+color_ramp = SubResource("Gradient_017pd")
+noise = SubResource("FastNoiseLite_6e0kv")
+
+[sub_resource type="Gradient" id="Gradient_bahp1"]
+offsets = PackedFloat32Array(0.336207, 0.706897)
+colors = PackedColorArray(0.151276, 0.151276, 0.151276, 1, 0.577008, 0.577008, 0.577008, 1)
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_017pd"]
+in_3d_space = true
+color_ramp = SubResource("Gradient_bahp1")
+noise = SubResource("FastNoiseLite_dd061")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_nxpil"]
+render_priority = 0
+shader = ExtResource("1_dd061")
+shader_parameter/checkerX = 1.0
+shader_parameter/checkerY = 1.0
+shader_parameter/color1 = Color(0.276445, 0.403553, 0.152768, 1)
+shader_parameter/color2 = Color(0.160317, 0.226266, 0.0783432, 1)
+shader_parameter/grassDisplacementNoise = SubResource("NoiseTexture2D_017pd")
+shader_parameter/grassAddition1Noise = SubResource("NoiseTexture2D_c1okt")
+shader_parameter/grassAddition1movement = Vector2(0.01, 0.01)
+shader_parameter/grassAddition2Noise = SubResource("NoiseTexture2D_bahp1")
+shader_parameter/grassAddition2movement = Vector2(0.007, 0.01)
+shader_parameter/highlightedSquare = Vector2(-1, -1)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_8na05"]
+size = Vector2(14, 20)
+subdivide_width = 200
+subdivide_depth = 360
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_017pd"]
+albedo_color = Color(0.144063, 0.144063, 0.144062, 1)
+metallic_specular = 0.0
+
+[sub_resource type="BoxMesh" id="BoxMesh_nxpil"]
+size = Vector3(15, 1, 10)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_8na05"]
+albedo_color = Color(0.461048, 0.43274, 0.420501, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_c1okt"]
+albedo_color = Color(0.19444, 0.356795, 0.178114, 1)
+metallic_specular = 0.0
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_iepeq"]
+albedo_color = Color(0.395381, 0.0860348, 0.0870684, 1)
+metallic_specular = 0.0
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_sjf4f"]
+albedo_color = Color(0.675291, 0.490067, 0.384165, 1)
+metallic_specular = 0.0
+
+[sub_resource type="BoxMesh" id="BoxMesh_017pd"]
+size = Vector3(14, 0.2, 10)
+
+[sub_resource type="Gradient" id="Gradient_c1okt"]
+offsets = PackedFloat32Array(0.344828, 1)
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_iepeq"]
+noise_type = 2
+frequency = 0.0005
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_sjf4f"]
+width = 1357
+color_ramp = SubResource("Gradient_c1okt")
+noise = SubResource("FastNoiseLite_iepeq")
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_iny1w"]
+frequency = 0.0145
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_x3hmp"]
+height = 267
+noise = SubResource("FastNoiseLite_iny1w")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_iepeq"]
+render_priority = 0
+shader = ExtResource("7_c1okt")
+shader_parameter/baseColor = Color(0.557734, 0.491321, 0.491937, 1)
+shader_parameter/highlightNoise1 = SubResource("NoiseTexture2D_sjf4f")
+shader_parameter/highlightColor1 = Color(0.230326, 0.35387, 0.178021, 1)
+shader_parameter/highlightNoise2 = SubResource("NoiseTexture2D_x3hmp")
+shader_parameter/highlightColor2 = Color(0.544762, 0.368989, 0.0514197, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_iny1w"]
+albedo_color = Color(0.703808, 0.703808, 0.703808, 1)
+albedo_texture = ExtResource("9_sjf4f")
+metallic_specular = 0.0
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_5j41u"]
+albedo_color = Color(0.583775, 0.564528, 0.512663, 1)
+albedo_texture = ExtResource("11_x3hmp")
+
+[sub_resource type="FogMaterial" id="FogMaterial_iny1w"]
+albedo = Color(0.767443, 0.331856, 1, 1)
+edge_fade = 1.0
+
+[node name="bg_test" type="Node3D" node_paths=PackedStringArray("floorMesh")]
+script = ExtResource("1_6e0kv")
+floorMesh = NodePath("floorMesh")
+
+[node name="environment" type="Node" parent="."]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="environment"]
+environment = SubResource("Environment_x3hmp")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="environment/WorldEnvironment"]
+transform = Transform3D(-0.5, -0.354148, 0.790303, 0, 0.912563, 0.408936, -0.866025, 0.204467, -0.456282, 0, 0, 0)
+
+[node name="floorMesh" type="MeshInstance3D" parent="."]
+transform = Transform3D(-1, 0, 8.74228e-08, 0, 1, 0, -8.74228e-08, 0, -1, -6, 0, 0)
+material_override = SubResource("ShaderMaterial_6e0kv")
+mesh = SubResource("PlaneMesh_dd061")
+
+[node name="a" type="MeshInstance3D" parent="."]
+transform = Transform3D(-1, 0, 8.74228e-08, 0, 1, 0, -8.74228e-08, 0, -1, -7, -0.4, 0)
+material_override = SubResource("ShaderMaterial_nxpil")
+mesh = SubResource("PlaneMesh_8na05")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, -0.5, -15)
+material_override = SubResource("StandardMaterial3D_017pd")
+mesh = SubResource("BoxMesh_nxpil")
+
+[node name="Tile" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 0.1, -10.8)
+mesh = ExtResource("3_8na05")
+surface_material_override/0 = SubResource("StandardMaterial3D_8na05")
+
+[node name="Tile3" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.1, 0.1, -10.8)
+mesh = ExtResource("3_8na05")
+surface_material_override/0 = SubResource("StandardMaterial3D_8na05")
+
+[node name="Tile6" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.8, 0.1, -10.8)
+mesh = ExtResource("3_8na05")
+surface_material_override/0 = SubResource("StandardMaterial3D_8na05")
+
+[node name="Tile4" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.998724, 0, 0.0505058, 0, 1, 0, -0.0505058, 0, 0.998724, -10.3, 0.1, -10.8)
+mesh = ExtResource("3_8na05")
+surface_material_override/0 = SubResource("StandardMaterial3D_8na05")
+
+[node name="Tile5" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.6, 0.1, -10.8)
+mesh = ExtResource("3_8na05")
+surface_material_override/0 = SubResource("StandardMaterial3D_8na05")
+
+[node name="Tile2" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.992404, -0.0868241, -0.0871557, 0.0871557, 0.996195, 0, 0.0868241, -0.00759612, 0.996195, -6.1, 0.1, -10.8)
+mesh = ExtResource("3_8na05")
+surface_material_override/0 = SubResource("StandardMaterial3D_8na05")
+
+[node name="Tile7" type="MeshInstance3D" parent="."]
+transform = Transform3D(-1, 0, 8.74228e-08, 0, 1, 0, -8.74228e-08, 0, -1, -10.3, 0.1, -18.8)
+mesh = ExtResource("3_8na05")
+surface_material_override/0 = SubResource("StandardMaterial3D_8na05")
+
+[node name="Tile8" type="MeshInstance3D" parent="."]
+transform = Transform3D(-1, 0, 8.74228e-08, 0, 1, 0, -8.74228e-08, 0, -1, -6.2, 0.1, -18.8)
+mesh = ExtResource("3_8na05")
+surface_material_override/0 = SubResource("StandardMaterial3D_8na05")
+
+[node name="Tile9" type="MeshInstance3D" parent="."]
+transform = Transform3D(-1, 0, 8.74228e-08, 0, 1, 0, -8.74228e-08, 0, -1, -12.5, 0.1, -18.8)
+mesh = ExtResource("3_8na05")
+surface_material_override/0 = SubResource("StandardMaterial3D_8na05")
+
+[node name="Tile10" type="MeshInstance3D" parent="."]
+transform = Transform3D(-0.998724, 0, -0.0505057, 0, 1, 0, 0.0505057, 0, -0.998724, -4, 0.1, -18.8)
+mesh = ExtResource("3_8na05")
+surface_material_override/0 = SubResource("StandardMaterial3D_8na05")
+
+[node name="Tile11" type="MeshInstance3D" parent="."]
+transform = Transform3D(-1, 0, 8.74228e-08, 0, 1, 0, -8.74228e-08, 0, -1, -1.77543, 0.1, -18.8)
+mesh = ExtResource("3_8na05")
+surface_material_override/0 = SubResource("StandardMaterial3D_8na05")
+
+[node name="Tile12" type="MeshInstance3D" parent="."]
+transform = Transform3D(-0.992404, 0.0868241, 0.0871558, 0.0871557, 0.996195, 0, -0.0868242, 0.00759613, -0.996195, -8.2, 0.1, -18.8)
+mesh = ExtResource("3_8na05")
+surface_material_override/0 = SubResource("StandardMaterial3D_8na05")
+
+[node name="Tile13" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.4, 0.1, -10.8)
+mesh = ExtResource("3_8na05")
+surface_material_override/0 = SubResource("StandardMaterial3D_8na05")
+
+[node name="Tile14" type="MeshInstance3D" parent="."]
+transform = Transform3D(-0.992404, 0.0868241, 0.0871558, 0.0871557, 0.996195, 0, -0.0868242, 0.00759613, -0.996195, 0.299999, 0.1, -18.8)
+mesh = ExtResource("3_8na05")
+surface_material_override/0 = SubResource("StandardMaterial3D_8na05")
+
+[node name="GrassTuft" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.469846, -0.17101, 0, 0.17101, 0.469846, 0, 0, 0, 0.5, -5, 0.1, -10.3)
+mesh = ExtResource("5_bahp1")
+surface_material_override/0 = SubResource("StandardMaterial3D_c1okt")
+
+[node name="GrassTuft2" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.28214, -0.336242, -0.239453, 0.383022, 0.321394, -1.25879e-08, 0.153917, -0.183432, 0.438933, -8, 0.22471, 12.1787)
+mesh = ExtResource("5_bahp1")
+surface_material_override/0 = SubResource("StandardMaterial3D_c1okt")
+
+[node name="GrassTuft7" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.28214, -0.336242, -0.239453, 0.383022, 0.321394, -1.25879e-08, 0.153917, -0.183432, 0.438933, -1.4, 0.22471, 12.1787)
+mesh = ExtResource("5_bahp1")
+surface_material_override/0 = SubResource("StandardMaterial3D_c1okt")
+
+[node name="GrassTuft3" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.199892, -0.238222, -0.391527, 0.383022, 0.321394, -1.09278e-08, 0.251668, -0.299927, 0.310977, -8.43951, 0.22471, 12.4033)
+mesh = ExtResource("5_bahp1")
+surface_material_override/0 = SubResource("StandardMaterial3D_c1okt")
+
+[node name="Flower" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.173205, 0.1, 0, -0.1, 0.173205, 0, 0, 0, 0.2, -4.94618, 0.3, -10.3)
+mesh = ExtResource("6_017pd")
+surface_material_override/0 = SubResource("StandardMaterial3D_iepeq")
+surface_material_override/1 = SubResource("StandardMaterial3D_sjf4f")
+
+[node name="Tile15" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.1, 0.170765, 14.6725)
+mesh = SubResource("BoxMesh_017pd")
+skeleton = NodePath("../Tile")
+surface_material_override/0 = SubResource("ShaderMaterial_iepeq")
+
+[node name="House" type="MeshInstance3D" parent="."]
+transform = Transform3D(-1.09278e-07, 0, 2.5, 0, 2.5, 0, -2.5, 0, -1.09278e-07, -5, 0, 15.1)
+mesh = ExtResource("8_iepeq")
+surface_material_override/0 = SubResource("StandardMaterial3D_iny1w")
+
+[node name="GrassTuft4" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.28214, -0.336242, -0.239453, 0.383022, 0.321394, -1.25879e-08, 0.153917, -0.183432, 0.438933, -12.3929, 0.22471, 12.9768)
+mesh = ExtResource("5_bahp1")
+surface_material_override/0 = SubResource("StandardMaterial3D_c1okt")
+
+[node name="GrassTuft5" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.199892, -0.238222, -0.391527, 0.383022, 0.321394, -1.09278e-08, 0.251668, -0.299927, 0.310977, -12.8324, 0.22471, 13.2014)
+mesh = ExtResource("5_bahp1")
+surface_material_override/0 = SubResource("StandardMaterial3D_c1okt")
+
+[node name="GrassTuft6" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.490163, -0.0916502, -0.0366028, 0.0938912, 0.490192, 0.0299409, 0.0303966, -0.0362253, 0.497759, -12.0541, 0.22471, 13.2014)
+mesh = ExtResource("5_bahp1")
+surface_material_override/0 = SubResource("StandardMaterial3D_c1okt")
+
+[node name="fences" type="Node3D" parent="."]
+transform = Transform3D(0.920954, -0.389671, 0, 0.389671, 0.920954, 0, 0, 0, 1, -13.7678, -0.265932, 0)
+
+[node name="Fence" type="MeshInstance3D" parent="fences"]
+transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 0, 0, 0)
+mesh = ExtResource("10_iny1w")
+skeleton = NodePath("../..")
+surface_material_override/0 = SubResource("StandardMaterial3D_5j41u")
+
+[node name="Fence2" type="MeshInstance3D" parent="fences"]
+transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 0, 0, 7.4272)
+mesh = ExtResource("10_iny1w")
+skeleton = NodePath("../..")
+surface_material_override/0 = SubResource("StandardMaterial3D_5j41u")
+
+[node name="Fence4" type="MeshInstance3D" parent="fences"]
+transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 0, 0, 14.8891)
+mesh = ExtResource("10_iny1w")
+skeleton = NodePath("../..")
+surface_material_override/0 = SubResource("StandardMaterial3D_5j41u")
+
+[node name="Fence3" type="MeshInstance3D" parent="fences"]
+transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 0, 0, -7.46948)
+mesh = ExtResource("10_iny1w")
+skeleton = NodePath("../..")
+surface_material_override/0 = SubResource("StandardMaterial3D_5j41u")
+
+[node name="FogVolume" type="FogVolume" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.98513, 0.171809, 0, -0.171809, 0.98513, -7, 0, -24.159)
+size = Vector3(31, 18, 22)
+material = SubResource("FogMaterial_iny1w")

@@ -1,0 +1,88 @@
+[gd_scene load_steps=6 format=3 uid="uid://x1rksqaajty5"]
+
+[ext_resource type="Theme" uid="uid://c2ow0maomkjvc" path="res://themes/packets.tres" id="1_bco77"]
+[ext_resource type="Script" uid="uid://ki64rpqnedly" path="res://scripts/plant_packet.gd" id="1_u60uh"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_43d18"]
+bg_color = Color(0.310617, 0.310617, 0.310617, 1)
+
+[sub_resource type="Environment" id="Environment_u60uh"]
+ambient_light_source = 2
+ambient_light_color = Color(0.907942, 0.907942, 0.907942, 1)
+
+[sub_resource type="World3D" id="World3D_43d18"]
+environment = SubResource("Environment_u60uh")
+
+[node name="plantPacket" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_u60uh")
+
+[node name="Panel" type="Panel" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme = ExtResource("1_bco77")
+theme_override_styles/panel = SubResource("StyleBoxFlat_43d18")
+
+[node name="SubViewportContainer" type="SubViewportContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+stretch = true
+
+[node name="SubViewport" type="SubViewport" parent="SubViewportContainer"]
+own_world_3d = true
+world_3d = SubResource("World3D_43d18")
+transparent_bg = true
+handle_input_locally = false
+size = Vector2i(1152, 648)
+size_2d_override = Vector2i(100, 100)
+size_2d_override_stretch = true
+render_target_update_mode = 4
+
+[node name="Node3D" type="Node3D" parent="SubViewportContainer/SubViewport"]
+transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, 0, -0.8, -4)
+
+[node name="Camera3D" type="Camera3D" parent="SubViewportContainer/SubViewport"]
+projection = 1
+size = 1.8
+
+[node name="Label" type="Label" parent="SubViewportContainer/SubViewport"]
+offset_right = 40.0
+offset_bottom = 23.0
+text = "COST: 50"
+
+[node name="ProgressBar" type="ProgressBar" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme = ExtResource("1_bco77")
+max_value = 1.0
+fill_mode = 3
+show_percentage = false
+
+[node name="Timer" type="Timer" parent="ProgressBar"]
+one_shot = true
+autostart = true
+
+[connection signal="gui_input" from="." to="." method="_on_gui_input"]
+[connection signal="mouse_entered" from="." to="." method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="." to="." method="_on_mouse_exited"]
+[connection signal="timeout" from="ProgressBar/Timer" to="." method="_on_timer_timeout"]

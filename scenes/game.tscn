@@ -1,0 +1,486 @@
+[gd_scene load_steps=15 format=3 uid="uid://dco0vpgx7dxkk"]
+
+[ext_resource type="Script" uid="uid://brg55wjmx1ynd" path="res://scripts/plant_manager.gd" id="1_p57ef"]
+[ext_resource type="Script" uid="uid://bqoyw55q4ru8s" path="res://scripts/sun_manager.gd" id="1_u5sy4"]
+[ext_resource type="PackedScene" uid="uid://dvybp7dbw10br" path="res://scenes/backgrounds/bg_test.tscn" id="1_uwrxv"]
+[ext_resource type="Script" uid="uid://di18k1jvpcfhp" path="res://scripts/collisionNodes.gd" id="2_lbhrr"]
+[ext_resource type="Script" uid="uid://8ojvrlwga2v" path="res://scripts/floorTile.gd" id="2_lnu2h"]
+[ext_resource type="Script" uid="uid://bmiyonrb70kqc" path="res://scripts/camera.gd" id="2_yqjtg"]
+[ext_resource type="Script" uid="uid://bit1tdeyqq382" path="res://scripts/sun_label.gd" id="7_u5sy4"]
+[ext_resource type="PackedScene" uid="uid://x1rksqaajty5" path="res://scenes/plant_packet.tscn" id="8_gee14"]
+[ext_resource type="PackedScene" uid="uid://cfgxkgpc7euuu" path="res://scenes/zombie/basicZombie.tscn" id="9_0tnpc"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_gee14"]
+size = Vector3(6, 1, 16)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_yqjtg"]
+size = Vector3(2, 1, 2)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_0tnpc"]
+size = Vector3(15, 10, 1)
+
+[sub_resource type="WorldBoundaryShape3D" id="WorldBoundaryShape3D_gee14"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_p57ef"]
+font_size = 50
+outline_size = 15
+outline_color = Color(0, 0, 0, 1)
+
+[node name="game" type="Node"]
+
+[node name="sunManager" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0.5, 8)
+script = ExtResource("1_u5sy4")
+
+[node name="sunDimentions" type="CollisionShape3D" parent="sunManager"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.26379, 8.9892, -7.5)
+shape = SubResource("BoxShape3D_gee14")
+
+[node name="sunSpawnerTimer" type="Timer" parent="sunManager"]
+wait_time = 25.0
+autostart = true
+
+[node name="suns" type="Node3D" parent="sunManager"]
+
+[node name="plantManager" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0.5, 8)
+script = ExtResource("1_p57ef")
+
+[node name="grabbedPlant" type="Node3D" parent="plantManager"]
+
+[node name="zombieManager" type="Node3D" parent="."]
+
+[node name="background" type="Node3D" parent="."]
+
+[node name="bg_test" parent="background" instance=ExtResource("1_uwrxv")]
+
+[node name="collisionNodeManager" type="Node3D" parent="." node_paths=PackedStringArray("background")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 0, 9)
+script = ExtResource("2_lbhrr")
+background = NodePath("../background/bg_test")
+
+[node name="lane_0" type="Node3D" parent="collisionNodeManager"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 0, -1)
+
+[node name="0" type="Area3D" parent="collisionNodeManager/lane_0"]
+script = ExtResource("2_lnu2h")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="collisionNodeManager/lane_0/0"]
+shape = SubResource("BoxShape3D_yqjtg")
+
+[node name="1" type="Area3D" parent="collisionNodeManager/lane_0"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -2)
+script = ExtResource("2_lnu2h")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="collisionNodeManager/lane_0/1"]
+shape = SubResource("BoxShape3D_yqjtg")
+
+[node name="2" type="Area3D" parent="collisionNodeManager/lane_0"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -4)
+script = ExtResource("2_lnu2h")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="collisionNodeManager/lane_0/2"]
+shape = SubResource("BoxShape3D_yqjtg")
+
+[node name="3" type="Area3D" parent="collisionNodeManager/lane_0"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -6)
+script = ExtResource("2_lnu2h")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="collisionNodeManager/lane_0/3"]
+shape = SubResource("BoxShape3D_yqjtg")
+
+[node name="4" type="Area3D" parent="collisionNodeManager/lane_0"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -8)
+script = ExtResource("2_lnu2h")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="collisionNodeManager/lane_0/4"]
+shape = SubResource("BoxShape3D_yqjtg")
+
+[node name="5" type="Area3D" parent="collisionNodeManager/lane_0"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -10)
+script = ExtResource("2_lnu2h")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="collisionNodeManager/lane_0/5"]
+shape = SubResource("BoxShape3D_yqjtg")
+
+[node name="6" type="Area3D" parent="collisionNodeManager/lane_0"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -12)
+script = ExtResource("2_lnu2h")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="collisionNodeManager/lane_0/6"]
+shape = SubResource("BoxShape3D_yqjtg")
+
+[node name="7" type="Area3D" parent="collisionNodeManager/lane_0"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -14)
+script = ExtResource("2_lnu2h")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="collisionNodeManager/lane_0/7"]
+shape = SubResource("BoxShape3D_yqjtg")
+
+[node name="8" type="Area3D" parent="collisionNodeManager/lane_0"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -16)
+script = ExtResource("2_lnu2h")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="collisionNodeManager/lane_0/8"]
+shape = SubResource("BoxShape3D_yqjtg")
+
+[node name="lane_1" type="Node3D" parent="collisionNodeManager"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, -0.2, -1)
+
+[node name="0" type="Area3D" parent="collisionNodeManager/lane_1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0.2, 0)
+script = ExtResource("2_lnu2h")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="collisionNodeManager/lane_1/0"]
+shape = SubResource("BoxShape3D_yqjtg")
+
+[node name="1" type="Area3D" parent="collisionNodeManager/lane_1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0.2, -2)
+script = ExtResource("2_lnu2h")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="collisionNodeManager/lane_1/1"]
+shape = SubResource("BoxShape3D_yqjtg")
+
+[node name="2" type="Area3D" parent="collisionNodeManager/lane_1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0.2, -4)
+script = ExtResource("2_lnu2h")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="collisionNodeManager/lane_1/2"]
+shape = SubResource("BoxShape3D_yqjtg")
+
+[node name="3" type="Area3D" parent="collisionNodeManager/lane_1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0.2, -6)
+script = ExtResource("2_lnu2h")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="collisionNodeManager/lane_1/3"]
+shape = SubResource("BoxShape3D_yqjtg")
+
+[node name="4" type="Area3D" parent="collisionNodeManager/lane_1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0.2, -8)
+script = ExtResource("2_lnu2h")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="collisionNodeManager/lane_1/4"]
+shape = SubResource("BoxShape3D_yqjtg")
+
+[node name="5" type="Area3D" parent="collisionNodeManager/lane_1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0.2, -10)
+script = ExtResource("2_lnu2h")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="collisionNodeManager/lane_1/5"]
+shape = SubResource("BoxShape3D_yqjtg")
+
+[node name="6" type="Area3D" parent="collisionNodeManager/lane_1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0.2, -12)
+script = ExtResource("2_lnu2h")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="collisionNodeManager/lane_1/6"]
+shape = SubResource("BoxShape3D_yqjtg")
+
+[node name="7" type="Area3D" parent="collisionNodeManager/lane_1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0.2, -14)
+script = ExtResource("2_lnu2h")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="collisionNodeManager/lane_1/7"]
+shape = SubResource("BoxShape3D_yqjtg")
+
+[node name="8" type="Area3D" parent="collisionNodeManager/lane_1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0.2, -16)
+script = ExtResource("2_lnu2h")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="collisionNodeManager/lane_1/8"]
+shape = SubResource("BoxShape3D_yqjtg")
+
+[node name="lane_2" type="Node3D" parent="collisionNodeManager"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, -0.4, -1)
+
+[node name="0" type="Area3D" parent="collisionNodeManager/lane_2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 0.4, 0)
+script = ExtResource("2_lnu2h")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="collisionNodeManager/lane_2/0"]
+shape = SubResource("BoxShape3D_yqjtg")
+
+[node name="1" type="Area3D" parent="collisionNodeManager/lane_2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 0.4, -2)
+script = ExtResource("2_lnu2h")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="collisionNodeManager/lane_2/1"]
+shape = SubResource("BoxShape3D_yqjtg")
+
+[node name="2" type="Area3D" parent="collisionNodeManager/lane_2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 0.4, -4)
+script = ExtResource("2_lnu2h")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="collisionNodeManager/lane_2/2"]
+shape = SubResource("BoxShape3D_yqjtg")
+
+[node name="3" type="Area3D" parent="collisionNodeManager/lane_2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 0.4, -6)
+script = ExtResource("2_lnu2h")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="collisionNodeManager/lane_2/3"]
+shape = SubResource("BoxShape3D_yqjtg")
+
+[node name="4" type="Area3D" parent="collisionNodeManager/lane_2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 0.4, -8)
+script = ExtResource("2_lnu2h")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="collisionNodeManager/lane_2/4"]
+shape = SubResource("BoxShape3D_yqjtg")
+
+[node name="5" type="Area3D" parent="collisionNodeManager/lane_2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 0.4, -10)
+script = ExtResource("2_lnu2h")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="collisionNodeManager/lane_2/5"]
+shape = SubResource("BoxShape3D_yqjtg")
+
+[node name="6" type="Area3D" parent="collisionNodeManager/lane_2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 0.4, -12)
+script = ExtResource("2_lnu2h")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="collisionNodeManager/lane_2/6"]
+shape = SubResource("BoxShape3D_yqjtg")
+
+[node name="7" type="Area3D" parent="collisionNodeManager/lane_2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 0.4, -14)
+script = ExtResource("2_lnu2h")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="collisionNodeManager/lane_2/7"]
+shape = SubResource("BoxShape3D_yqjtg")
+
+[node name="8" type="Area3D" parent="collisionNodeManager/lane_2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 0.4, -16)
+script = ExtResource("2_lnu2h")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="collisionNodeManager/lane_2/8"]
+shape = SubResource("BoxShape3D_yqjtg")
+
+[node name="lane_3" type="Node3D" parent="collisionNodeManager"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, -0.6, -1)
+
+[node name="0" type="Area3D" parent="collisionNodeManager/lane_3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 0.6, 0)
+script = ExtResource("2_lnu2h")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="collisionNodeManager/lane_3/0"]
+shape = SubResource("BoxShape3D_yqjtg")
+
+[node name="1" type="Area3D" parent="collisionNodeManager/lane_3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 0.6, -2)
+script = ExtResource("2_lnu2h")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="collisionNodeManager/lane_3/1"]
+shape = SubResource("BoxShape3D_yqjtg")
+
+[node name="2" type="Area3D" parent="collisionNodeManager/lane_3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 0.6, -4)
+script = ExtResource("2_lnu2h")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="collisionNodeManager/lane_3/2"]
+shape = SubResource("BoxShape3D_yqjtg")
+
+[node name="3" type="Area3D" parent="collisionNodeManager/lane_3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 0.6, -6)
+script = ExtResource("2_lnu2h")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="collisionNodeManager/lane_3/3"]
+shape = SubResource("BoxShape3D_yqjtg")
+
+[node name="4" type="Area3D" parent="collisionNodeManager/lane_3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 0.6, -8)
+script = ExtResource("2_lnu2h")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="collisionNodeManager/lane_3/4"]
+shape = SubResource("BoxShape3D_yqjtg")
+
+[node name="5" type="Area3D" parent="collisionNodeManager/lane_3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 0.6, -10)
+script = ExtResource("2_lnu2h")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="collisionNodeManager/lane_3/5"]
+shape = SubResource("BoxShape3D_yqjtg")
+
+[node name="6" type="Area3D" parent="collisionNodeManager/lane_3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 0.6, -12)
+script = ExtResource("2_lnu2h")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="collisionNodeManager/lane_3/6"]
+shape = SubResource("BoxShape3D_yqjtg")
+
+[node name="7" type="Area3D" parent="collisionNodeManager/lane_3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 0.6, -14)
+script = ExtResource("2_lnu2h")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="collisionNodeManager/lane_3/7"]
+shape = SubResource("BoxShape3D_yqjtg")
+
+[node name="8" type="Area3D" parent="collisionNodeManager/lane_3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 0.6, -16)
+script = ExtResource("2_lnu2h")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="collisionNodeManager/lane_3/8"]
+shape = SubResource("BoxShape3D_yqjtg")
+
+[node name="lane_4" type="Node3D" parent="collisionNodeManager"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, -0.8, -1)
+
+[node name="0" type="Area3D" parent="collisionNodeManager/lane_4"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 0.8, 0)
+script = ExtResource("2_lnu2h")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="collisionNodeManager/lane_4/0"]
+shape = SubResource("BoxShape3D_yqjtg")
+
+[node name="1" type="Area3D" parent="collisionNodeManager/lane_4"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 0.8, -2)
+script = ExtResource("2_lnu2h")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="collisionNodeManager/lane_4/1"]
+shape = SubResource("BoxShape3D_yqjtg")
+
+[node name="2" type="Area3D" parent="collisionNodeManager/lane_4"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 0.8, -4)
+script = ExtResource("2_lnu2h")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="collisionNodeManager/lane_4/2"]
+shape = SubResource("BoxShape3D_yqjtg")
+
+[node name="3" type="Area3D" parent="collisionNodeManager/lane_4"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 0.8, -6)
+script = ExtResource("2_lnu2h")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="collisionNodeManager/lane_4/3"]
+shape = SubResource("BoxShape3D_yqjtg")
+
+[node name="4" type="Area3D" parent="collisionNodeManager/lane_4"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 0.8, -8)
+script = ExtResource("2_lnu2h")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="collisionNodeManager/lane_4/4"]
+shape = SubResource("BoxShape3D_yqjtg")
+
+[node name="5" type="Area3D" parent="collisionNodeManager/lane_4"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 0.8, -10)
+script = ExtResource("2_lnu2h")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="collisionNodeManager/lane_4/5"]
+shape = SubResource("BoxShape3D_yqjtg")
+
+[node name="6" type="Area3D" parent="collisionNodeManager/lane_4"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 0.8, -12)
+script = ExtResource("2_lnu2h")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="collisionNodeManager/lane_4/6"]
+shape = SubResource("BoxShape3D_yqjtg")
+
+[node name="7" type="Area3D" parent="collisionNodeManager/lane_4"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 0.8, -14)
+script = ExtResource("2_lnu2h")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="collisionNodeManager/lane_4/7"]
+shape = SubResource("BoxShape3D_yqjtg")
+
+[node name="8" type="Area3D" parent="collisionNodeManager/lane_4"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 0.8, -16)
+script = ExtResource("2_lnu2h")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="collisionNodeManager/lane_4/8"]
+shape = SubResource("BoxShape3D_yqjtg")
+
+[node name="shooterEdge" type="Area3D" parent="collisionNodeManager" groups=["is_shooterEdge"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 0, -19)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="collisionNodeManager/shooterEdge"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.5, 0)
+shape = SubResource("BoxShape3D_0tnpc")
+
+[node name="camera" type="Node3D" parent="."]
+transform = Transform3D(-4.37114e-08, -0.760406, 0.649448, 0, 0.649448, 0.760406, -1, 3.32384e-08, -2.83883e-08, 4.4, 13.2, 0)
+script = ExtResource("2_yqjtg")
+
+[node name="Camera3D" type="Camera3D" parent="camera"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.29028e-08, 0.780055, 1.33851)
+fov = 40.0
+size = 11.0
+
+[node name="floor" type="StaticBody3D" parent="."]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="floor"]
+shape = SubResource("WorldBoundaryShape3D_gee14")
+
+[node name="UI" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Panel" type="Panel" parent="UI"]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 0.599
+anchor_bottom = 0.145
+offset_right = -0.0480347
+offset_bottom = 0.0399933
+mouse_filter = 2
+
+[node name="plantPacket" parent="UI" instance=ExtResource("8_gee14")]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.128
+anchor_right = 0.205
+anchor_bottom = 0.145
+offset_left = -0.456009
+offset_right = -0.160019
+offset_bottom = 0.0399933
+plantType = "Sunflower"
+
+[node name="plantPacket2" parent="UI" instance=ExtResource("8_gee14")]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.221
+anchor_right = 0.299
+anchor_bottom = 0.145
+offset_left = 0.40799
+offset_right = -0.448029
+offset_bottom = 0.0399933
+plantType = "Peashooter"
+
+[node name="SubViewportContainer" type="SubViewportContainer" parent="UI"]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 0.141
+anchor_bottom = 0.145
+offset_right = 0.567993
+offset_bottom = 0.0399933
+stretch = true
+
+[node name="SubViewport" type="SubViewport" parent="UI/SubViewportContainer"]
+transparent_bg = true
+handle_input_locally = false
+size = Vector2i(163, 93)
+size_2d_override = Vector2i(163, 94)
+size_2d_override_stretch = true
+render_target_update_mode = 4
+
+[node name="SunLabel" type="Label" parent="UI/SubViewportContainer/SubViewport"]
+anchors_preset = -1
+anchor_left = 0.098
+anchor_top = 0.096
+anchor_right = 0.994
+anchor_bottom = 0.83
+offset_left = 0.0259991
+offset_top = -0.0240002
+offset_right = -0.0220032
+offset_bottom = -0.0200043
+text = "5000"
+label_settings = SubResource("LabelSettings_p57ef")
+script = ExtResource("7_u5sy4")
+
+[node name="Zombie" parent="." instance=ExtResource("9_0tnpc")]
+transform = Transform3D(0.984808, -0.173648, 0, 0.173648, 0.984808, 0, 0, 0, 1, -6, 0.293347, -8)
+
+[connection signal="timeout" from="sunManager/sunSpawnerTimer" to="sunManager" method="_on_sun_spawner_timer_timeout"]
